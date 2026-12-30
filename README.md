@@ -58,6 +58,26 @@ En `~/.config/opencode/opencode.json`:
 
 Cualquier cliente MCP compatible funciona igual (stdio, JSON-RPC 2.0).
 
+### Plugin TUI para OpenCode (`opencode-tui-plugin/`)
+
+Comando `/claude` nativo en la TUI de OpenCode: navega workspaces → sesiones → turnos en diálogos del host (hereda el tema activo, sin colores propios).
+
+Instalación: copia `opencode-tui-plugin/` a `~/.config/opencode/plugins/claude-sessions/` (el descubrimiento global de plugins lo carga automáticamente; requiere OpenCode ≥ 2.7 con API de plugins TUI).
+
+```
+/claude   →  workspaces (filtrables, categorizados)
+           →  sesiones del workspace (fecha, rama, modelo, preview)
+           →  turnos paginados; Enter muestra el texto completo
+```
+
+Para editar el plugin con type-check:
+
+```sh
+cd ~/.config/opencode/plugins/claude-sessions
+npm i -D @opencode/plugin@2.7.0 typescript @types/node
+npx tsc --noEmit
+```
+
 ## Diseño
 
 - Un solo binario, sin runtime externo. Dependencias: `rusqlite` (bundled, incluye FTS5), `serde_json`, `clap`.
