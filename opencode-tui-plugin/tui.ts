@@ -1,7 +1,9 @@
 // Plugin TUI: /claude — navega workspaces y sesiones de Claude Code
 // en diálogos nativos de OpenCode (heredan el tema activo).
 // Datos: binario `claude-sessions` vía JSON-RPC stdio (MCP).
-import { Plugin } from "@opencode/plugin/tui";
+// Sin imports del host a propósito: el loader valida la forma estructuralmente
+// (isPlugin: {id, setup}), y Plugin.define es solo un envoltorio identidad.
+// Importar @opencode/plugin arrastraba resolución de solid-js/effect frágil.
 import { execFile } from "node:child_process";
 
 const BIN = "claude-sessions";
@@ -143,7 +145,7 @@ async function openBrowser(ctx: any): Promise<void> {
   if (pick) await openWorkspace(ctx, pick);
 }
 
-export default Plugin.define({
+export default {
   id: "claude-sessions",
   setup(ctx: any) {
     ctx.keymap.layer(() => ({
@@ -165,4 +167,4 @@ export default Plugin.define({
       ],
     }));
   },
-});
+};
