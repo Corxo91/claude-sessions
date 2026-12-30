@@ -149,6 +149,8 @@ export default {
   id: "claude-sessions",
   setup(ctx: any) {
     ctx.keymap.layer(() => ({
+      // global = sin restricción de modo; base (default) no está activo en el prompt
+      mode: "global",
       commands: [
         {
           id: "claude-sessions.open",
